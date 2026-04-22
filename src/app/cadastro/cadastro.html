@@ -1,6 +1,6 @@
 <div fxLayout="row" fxLayoutAlign="center center" class="container">
   <div fxFlex="600px">
-    <form class="mt-60" #clientesFrm="ngForm">
+    <form class="mt-60" #clientesFrm="ngForm" (ngSubmit)="salvar()">
 
       <mat-card class="card">
 
@@ -14,34 +14,34 @@
 
             <mat-form-field appearance="outline" class="full-width">
               <mat-label>Nome*</mat-label>
-              <input matInput type="text" placeholder="Seu nome">
+              <input matInput type="text" placeholder="Seu nome" [(ngModel)]="cliente.nome" name="nome">
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="full-width">
               <mat-label>Email*</mat-label>
-              <input matInput type="email" placeholder="Seu email">
+              <input matInput type="email" placeholder="Seu email" [(ngModel)]="cliente.email" name="email">
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="full-width">
               <mat-label>CPF*</mat-label>
-              <input matInput type="text" placeholder="000.000.000-00">
+              <input matInput type="text" placeholder="000.000.000-00" [(ngModel)]="cliente.cpf" name="cpf">
             </mat-form-field>
 
             <mat-form-field appearance="outline" class="full-width">
               <mat-label>Data de nascimento*</mat-label>
-              <input matInput type="date">
+              <input matInput type="date" [(ngModel)]="cliente.dataNascimento" name="dataNascimento">
             </mat-form-field>
 
           </div>
 
         </mat-card-content>
 
-        <mat-card-actions align="end">
-          <button mat-raised-button color="primary">
+        <mat-card-actions align="start">
+          <button mat-raised-button color="primary" type="submit">
             <mat-icon>save</mat-icon>
             Salvar
           </button>
-          <button style="margin-left: 5px;" mat-raised-button color="primary">
+          <button style="margin-left: 5px;" mat-raised-button color="primary" type="submit">
             <mat-icon>Atualizar</mat-icon>
             Atualizar
           </button>
